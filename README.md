@@ -23,6 +23,34 @@ WEB VIDEO PLATFORM是一个基于GB28181-2016、部标808、部标1078标准实�
 - 支持跨网网闸平台互联。
 
 
+# 快速开始
+
+`application.yml` 默认激活 `standalone` 配置，内置 H2 文件数据库和内存 Redis，不需要安装 MySQL、Redis。
+
+依赖：JDK 21、Maven、Node.js，以及自行准备的 ZLMediaKit。
+
+```bash
+# 1. 按需修改默认配置：sip.show-ip、sip.ip、media.ip、media.secret 等
+#    文件位置：src/main/resources/application-standalone.yml
+
+# 2. 构建前端（输出到 src/main/resources/static）
+cd web
+npm install
+npm run build:prod
+cd ..
+
+# 3. 打包
+mvn clean package -Dmaven.test.skip=true
+
+# 4. 启动
+java -jar target/wvp-pro-*.jar
+```
+
+访问 `http://127.0.0.1:18080`，默认账号 `admin` / `admin`，首次登录需修改密码。
+
+启动前确认 ZLMediaKit 已运行，且 `application-standalone.yml` 中的媒体地址与密钥和 ZLM 一致。数据库文件保存在 `./data`，重启后保留。
+
+
 # 文档
 wvp使用文档 [https://doc.wvp-pro.cn](https://doc.wvp-pro.cn)  
 ZLM使用文档 [https://github.com/ZLMediaKit/ZLMediaKit](https://github.com/ZLMediaKit/ZLMediaKit)
@@ -49,6 +77,7 @@ https://gitee.com/pan648540858/wvp-GB28181-pro.git
         <td ><center><img src="doc/_media/7.png" >平台信息</center></td>
     </tr>
 </table>
+
 
 # 功能特性
 - [X] 集成web界面
@@ -213,22 +242,15 @@ https://gitee.com/pan648540858/wvp-GB28181-pro.git
 # 授权协议
 本项目自有代码使用宽松的MIT协议，在保留版权信息的情况下可以自由应用于各自商用、非商业的项目。 但是本项目也零碎的使用了一些其他的开源代码，在商用的情况下请自行替代或剔除； 由于使用本项目而产生的商业纠纷或侵权行为一概与本项目及开发者无关，请自行承担法律风险。 在使用本项目代码时，也应该在授权协议中同时表明本项目依赖的第三方库的协议
 
-# 技术支持
+# 公众号与知识星球
+<img src="doc/_media/gongzhonghao.jpg" width="30%" height="30%">
+<img src="doc/_media/shequ.png" width="50%" height="70%">
 
-## 官方公众号
-<img src="doc/_media/gongzhonghao.jpg" width="40%" height="40%">
+> 公众号为大家提供WVP最新的开发进展，未来规划等内容。欢迎关注。星球提供技术支持；
 
-> 为大家提供WVP最新的开发进展，未来规划等内容。欢迎关注。
+> 星球福利：WVP自制28181-2022安装客户端和国标压测平台(持续更新，其他福利产品正在陆续开发中)，加入星球三天后获取下载链接。
 
-## 付费社群
-<img src="doc/_media/shequ.png" width="50%" height="50%">
-
-> 付费社群即可以对作者提供支持，也可以为大家更加快速的解决问题，还为正式加入星球的用户提供了微信群。对星球内容不满意，三天之内退出支持自动退款。如果暂时无法加入，给项目点个星也是极大的鼓励。
-
-[知识星球](https://t.zsxq.com/0d8VAD3Dm)专栏列表：
-- [WVP 部署安全加固指南：新手必看，防范攻击与漏洞](https://articles.zsxq.com/id_tv8wz4uubx2n.html)
-
-有偿技术支持，一对一开发辅导，闭源内容合作请发送邮件到648540858@qq.com咨询
+> 有偿技术支持，一对一开发辅导，闭源内容合作请发送邮件到648540858@qq.com咨询
 
 # 致谢
 感谢作者[夏楚](https://github.com/xia-chu) 提供这么棒的开源流媒体服务框架,并在开发过程中给予支持与帮助。     
